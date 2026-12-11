@@ -24,6 +24,8 @@ else
     Console.WriteLine($"Первый индекс: {index}");
 }
 Console.WriteLine();
+Console.WriteLine($"Количество гласных: {CountVowels(text)}");
+Console.WriteLine();
 
 int CountCharacter(string text, char target)
 {
@@ -82,3 +84,21 @@ int FindCharacterIndex(string text, char target)
     }
     return -1;
 }
+
+int CountVowels(string text)
+{
+    int count = 0;
+    foreach (char symbol in text)
+    {
+        char LowerSymbol = char.ToLowerInvariant(symbol);
+        if (LowerSymbol == 'а' || LowerSymbol == 'е' || LowerSymbol == 'ё' || LowerSymbol == 'и' || LowerSymbol == 'о' || LowerSymbol == 'у' || LowerSymbol == 'ы' || LowerSymbol == 'э' || LowerSymbol == 'ю' || LowerSymbol == 'я')
+        {
+            count++;
+        }
+    }
+    return count;
+}
+Console.WriteLine(CountVowels("Ёж и я"));
+Console.WriteLine(CountVowels("ритм"));
+Console.WriteLine(CountVowels("C# 2026"));
+Console.WriteLine(CountVowels(""));
